@@ -15,9 +15,12 @@
 <meta property="og:image" content="{{ .img }}">
 <meta property="og:image:secure_url" content="{{ .img }}">
 <meta property="og:image:type" content="image/png">
-{{- if .imgDefault }}
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+{{- /* Read from the file, so a card of another size is never announced as
+       1200x630. With the size given, Facebook shows the image on the first
+       share instead of only after it has fetched it. */ -}}
+{{- with imageConfig (printf "static/%s" .imgPath) }}
+<meta property="og:image:width" content="{{ .Width }}">
+<meta property="og:image:height" content="{{ .Height }}">
 {{- end }}
 <meta property="og:image:alt" content="{{ $alt }}">
 {{- if and (eq $p.Section "news") (not $p.Date.IsZero) }}
