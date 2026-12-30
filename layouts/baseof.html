@@ -42,6 +42,9 @@
 {{ with site.GetPage "/news" }}{{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }} news">{{ end }}{{ end }}
 {{ $css := resources.Get "style.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- /* Umami, self-hosted, without cookies. data-domains keeps "hugo server" and
+       other copies of the site out of the numbers. */}}
+<script defer src="https://analytics.vute.tech/script.js" data-website-id="900f3efb-ee3b-4085-8753-aee90d42db57" data-domains="{{ (urls.Parse site.BaseURL).Hostname }}"></script>
 </head>
 <body>
 <header class="site">
