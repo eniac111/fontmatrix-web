@@ -25,16 +25,17 @@
     {{- $desc = .Summary | plainify | strings.TrimSpace | truncate 200 -}}
   {{- end -}}
 {{- end -}}
-{{- $img := absURL "images/og-default.png" -}}
-{{- $imgDefault := true -}}
+{{- /* A page can name a card of its own, as "images" in its front matter: a
+       path under static/, made with tools/make-og-image.py. */ -}}
+{{- $imgPath := "images/og-default.png" -}}
 {{- with .Params.images -}}
-  {{- $img = absURL (index . 0) -}}
-  {{- $imgDefault = false -}}
+  {{- $imgPath = strings.TrimPrefix "/" (index . 0) -}}
 {{- end -}}
+{{- $img := absURL $imgPath -}}
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $desc }}">
 <link rel="canonical" href="{{ .Permalink }}">
-{{ partial "head-social.html" (dict "page" . "title" $ogtitle "desc" $desc "img" $img "imgDefault" $imgDefault) }}
+{{ partial "head-social.html" (dict "page" . "title" $ogtitle "desc" $desc "img" $img "imgPath" $imgPath) }}
 {{ partial "schema.html" (dict "page" . "title" $ogtitle "desc" $desc "img" $img) }}
 <link rel="icon" href="{{ "images/fontmatrix.svg" | relURL }}" type="image/svg+xml">
 <link rel="preload" href="{{ "fonts/VelekaWorld-Regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
