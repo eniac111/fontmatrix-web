@@ -16,7 +16,7 @@ description = "Fontmatrix is a free font manager for Linux and Windows: organise
 repo = "https://github.com/fontmatrix/fontmatrix"
 flathub = "https://flathub.org/apps/com.github.fontmatrix.Fontmatrix"
 # The current release, used by the structured data in layouts/_partials/schema.html.
-version = "1.0.2"
+version = "1.1.0"
 
 [[menus.main]]
 name = "About"
