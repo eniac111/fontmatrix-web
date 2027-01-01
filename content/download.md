@@ -3,7 +3,7 @@ title: Download
 description: Get Fontmatrix for Linux or Windows, or build it from source.
 ---
 
-The current release is **Fontmatrix 1.0.2**. All files are on the
+The current release is **Fontmatrix 1.1.0**. All files are on the
 [release page on GitHub](https://github.com/fontmatrix/fontmatrix/releases/latest).
 
 <aside class="warning"><p>Download Fontmatrix only from GitHub, Flathub or your
@@ -28,13 +28,13 @@ file chooser, and the only two places it reaches on its own are
 system fonts.
 
 **AppImage.** If you would rather not use Flatpak, download
-`fontmatrix-1.0.2-linux-gcc-x86_64.AppImage` from the
+`fontmatrix-1.1.0-linux-gcc-x86_64.AppImage` from the
 [release page](https://github.com/fontmatrix/fontmatrix/releases/latest), make
 it executable and run it:
 
 ```
-chmod +x fontmatrix-1.0.2-linux-gcc-x86_64.AppImage
-./fontmatrix-1.0.2-linux-gcc-x86_64.AppImage
+chmod +x fontmatrix-1.1.0-linux-gcc-x86_64.AppImage
+./fontmatrix-1.1.0-linux-gcc-x86_64.AppImage
 ```
 
 It runs on any distribution with glibc 2.34 or newer. It has no *Activate for
@@ -42,12 +42,12 @@ all users* option, because an AppImage cannot install the polkit helper that
 option needs.
 
 **Flatpak bundle.** To install the same Flatpak without Flathub, download
-`fontmatrix-1.0.2.flatpak` from the
+`fontmatrix-1.1.0.flatpak` from the
 [release page](https://github.com/fontmatrix/fontmatrix/releases/latest) and
 install it with:
 
 ```
-flatpak install --user fontmatrix-1.0.2.flatpak
+flatpak install --user fontmatrix-1.1.0.flatpak
 ```
 
 It needs the KDE runtime from Flathub, which `flatpak` offers to install.
@@ -63,7 +63,7 @@ older.
 
 ## Windows
 
-Download `fontmatrix-1.0.2-windows-cl-msvc2026-x86_64.exe` (installer) or the
+Download `fontmatrix-1.1.0-windows-cl-msvc2026-x86_64.exe` (installer) or the
 `.7z` archive (no installation) from the
 [release page](https://github.com/fontmatrix/fontmatrix/releases/latest).
 Each file has a `.sha256` checksum next to it.
